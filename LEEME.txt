@@ -19,5 +19,5 @@ TUS DATOS
 - Para pasarte a otro celular: "Restaurar respaldo" con ese archivo.
 
 ACTUALIZAR LA APP
-Sube el index.html nuevo al repositorio. Si cambias otros archivos, cambia
-'finanzas-v1' por 'finanzas-v2' en sw.js para que los celulares lo recarguen.
+Sube los archivos nuevos al repositorio y cambia el número de versión
+('finanzas-v3') en sw.js para que los celulares carguen la actualización.
