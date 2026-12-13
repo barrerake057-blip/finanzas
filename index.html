@@ -101,7 +101,7 @@ header h1{font-size:17px;font-weight:600}
 <div class="tools" style="margin:0"><button class="btn pri" id="wStart">Registrar saldo inicial</button></div></div>
 <div class="hero"><small>Disponible total</small><div class="big num" id="hTot"></div>
 <div class="banks" id="hBanks"></div></div>
-<div id="bkWarn" hidden style="display:flex;gap:12px;align-items:center;justify-content:space-between;background:#FF5C3922;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px"><span>Hace tiempo no guardas un respaldo de tus datos.</span><button class="btn pri" id="bkNow" style="height:38px;padding:0 14px;flex:none">Guardar</button></div>
+<div id="bkWarn" hidden style="display:flex;gap:12px;align-items:center;justify-content:space-between;background:#FF5C3922;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px"><span>Hace tiempo no guardas un respaldo de tus datos. <button id="bkWhy" style="color:var(--rose);font-weight:600;font-size:14px;padding:0">¿Qué es?</button></span><button class="btn pri" id="bkNow" style="height:38px;padding:0 14px;flex:none">Guardar</button></div>
 <div id="budget" style="background:var(--card);border-radius:16px;padding:14px;margin-top:14px"></div>
 <div class="kpis">
 <div class="kpi"><span>Ingresos del mes</span><b class="num" id="kIn"></b><em id="kInD"></em></div>
@@ -177,21 +177,16 @@ header h1{font-size:17px;font-weight:600}
 <div class="tools"><button class="btn pri" id="xlsBtn">Descargar Excel</button><button class="btn" id="copy">Copiar como texto</button><span id="copyMsg" class="mute" style="align-self:center;font-size:14px"></span></div>
 <textarea id="copyBox" hidden readonly style="width:100%;height:140px;margin-top:10px;background:var(--card);border:0;border-radius:12px;padding:10px;font-size:13px;color:var(--ink)"></textarea>
 <h2>Copia de seguridad</h2>
-<p class="mute" style="font-size:15px;margin:0">Tus datos viven solo en este celular. Guarda un respaldo de vez en cuando (en Archivos, iCloud o WhatsApp) para no perderlos si cambias de teléfono.</p>
-<div class="tools"><button class="btn pri" id="bkOut">Guardar respaldo</button><label class="btn" for="bkIn" style="display:inline-flex;align-items:center">Restaurar respaldo</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div>
+<p class="mute" style="font-size:15px;margin:0">Tus datos viven solo en este celular. El respaldo es un archivo con todos tus movimientos, cuentas, categorías y pagos. Si cambias de celular o se borran tus datos, lo cargas y todo vuelve a aparecer.</p>
+<div class="tools"><button class="btn pri" id="bkOut">Guardar respaldo</button><button class="btn" id="bkRest">Restaurar respaldo</button><input type="file" id="bkIn" hidden></div>
+<p id="bkLast" class="mute" style="font-size:13px;margin:8px 0 0"></p>
 <h2>Importar desde Excel</h2>
 <p class="mute" style="font-size:15px;margin:0">Copia en Excel las filas con columnas AÑO, MES, FECHA, TIPO, MOTIVO, CATEGORÍA, IMPORTE y BANCO, pégalas aquí y toca Importar.</p>
 <textarea id="xlIn" placeholder="Pega aquí las filas copiadas de Excel" style="width:100%;height:120px;margin-top:10px;background:var(--card);border:0;border-radius:12px;padding:10px;font-size:16px;color:var(--ink)"></textarea>
 <div class="tools"><button class="btn pri" id="xlGo">Importar</button><span id="xlMsg" class="mute" style="align-self:center;font-size:14px"></span></div>
 <h2>¿Cómo se usa?</h2>
-<div class="box help">
-<details><summary>Registrar un gasto o ingreso</summary><p>Toca el botón + de abajo, escribe el valor, elige la categoría y la cuenta y toca Guardar. La fecha es hoy por defecto; usa Ayer o cámbiala si hace falta.</p></details>
-<details><summary>Empezar con lo que tengo hoy</summary><p>Registra un Ingreso con la categoría Saldo inicial por cada cuenta, con el dinero que tiene hoy. Así el Disponible total coincide con tu realidad.</p></details>
-<details><summary>Pasar plata entre cuentas</summary><p>Usa Transferencia: no cuenta como gasto ni como ingreso, solo mueve el saldo de una cuenta a otra. Sirve también para pagar la tarjeta de crédito.</p></details>
-<details><summary>Corregir o borrar un movimiento</summary><p>En Movimientos, toca el movimiento. Puedes cambiarlo, duplicarlo o eliminarlo. Si te equivocas, toca Deshacer en el aviso.</p></details>
-<details><summary>Sacar mis datos a Excel</summary><p>Toca Excel en Movimientos o Descargar Excel aquí. Elige el periodo y compártelo a Archivos, WhatsApp o correo.</p></details>
-<details><summary>No perder mis datos</summary><p>Los datos viven solo en este celular. Guarda un respaldo cada mes y, si cambias de teléfono, usa Restaurar respaldo.</p></details>
-</div>
+<p class="mute" style="font-size:15px;margin:0 0 10px">Abre una pregunta y mira la demostración paso a paso.</p>
+<div class="box help"></div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:34px 0 6px;text-align:center">
 <svg width="150" height="150" viewBox="0 0 200 200" role="img" aria-label="Sello KABC"><defs><path id="ringa" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#FF5C39"/><text font-family="Unbounded, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.6" fill="#14142B"><textPath href="#ringa">EL ABC DE TUS FINANZAS ★ KEVIN BARRERA ★</textPath></text><circle cx="100" cy="100" r="56" fill="#FFFFFF"/><rect x="72" y="62" width="56" height="48" rx="12" fill="#FF5C39"/><text x="100" y="100" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="36" font-weight="800" fill="#14142B">K</text><text x="100" y="134" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#14142B">ABC</text></svg>
 <div style="font-family:var(--h);font-weight:800;font-size:18px">El ABC de tus finanzas</div>
@@ -203,6 +198,54 @@ header h1{font-size:17px;font-weight:600}
 .help details{border-top:1px solid var(--line);padding:12px 0}.help details:first-child{border-top:0}
 .help summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between}.help summary::after{content:"+";color:var(--rose)}.help details[open] summary::after{content:"−"}
 .help p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.d-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px}
+.d-phone{position:relative;width:212px;aspect-ratio:9/18.5;border:7px solid #05050f;border-radius:30px;background:#14142B;overflow:hidden;box-shadow:0 10px 30px #0006,0 0 0 1px #3a3a60}
+.d-scr{position:absolute;inset:0;padding:14px 9px 0;font-size:9px;line-height:1.3;color:#fff;overflow:hidden}
+.d-in2{animation:dfade .35s ease-out}@keyframes dfade{from{opacity:.2;transform:translateY(4px)}}
+.d-tap{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#FF5C3966;border:2px solid #FF5C39;pointer-events:none;z-index:9}
+.d-tap.go{animation:dtap 1.8s ease-out .4s both}@keyframes dtap{0%{transform:scale(1.8);opacity:0}30%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:1}85%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.d-cap{font-size:15px;text-align:center;min-height:44px;max-width:300px}
+.d-cap b{color:var(--rose)}
+.d-ctl{display:flex;align-items:center;gap:6px}.d-ctl button{width:40px;height:40px;border-radius:50%;background:var(--card);font-size:16px}
+.d-dots{display:flex;gap:5px}.d-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.d-dots i.on{background:var(--rose);width:16px;border-radius:3px}
+.d-top{display:flex;align-items:center;gap:3px;font-family:var(--h);font-weight:800;font-size:12px;margin-bottom:6px}
+.d-k{display:grid;place-items:center;width:16px;height:16px;border-radius:4px;background:#FF5C39;color:#14142B;font-size:10px}
+.d-gear{margin-left:auto;width:16px;height:16px;border-radius:50%;background:#1F1F3D;border:3px solid #2F2F55}
+.d-h{font-family:var(--h);font-weight:600;font-size:11px;margin:2px 0 6px}
+.d-l{color:#B7B7D1;font-size:8px}.d-big{font-family:var(--t);font-weight:300;font-size:22px;margin-bottom:6px}
+.d-chips{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0 5px}.d-chips span{background:#1F1F3D;border-radius:9px;padding:3px 7px;color:#B7B7D1}.d-chips span.on{background:#fff;color:#14142B;font-weight:600}
+.d-seg{display:flex;background:#1F1F3D;border-radius:7px;padding:2px;margin-bottom:6px}.d-seg span{flex:1;text-align:center;padding:4px 0;border-radius:6px;color:#B7B7D1}.d-seg span.on{background:#fff;color:#14142B;font-weight:600}
+.d-amt{font-family:var(--t);font-weight:300;font-size:22px;border-bottom:1px solid #2F2F55;margin-bottom:4px}.d-amt .ph{color:#55557a}
+.d-lab{color:#B7B7D1;font-size:8px;margin-top:3px}
+.d-btn{text-align:center;padding:6px 4px;border-radius:7px;background:#1F1F3D;margin-top:6px;font-weight:600}.d-btn.pri{background:#FF5C39;color:#14142B}.d-btn.hl{box-shadow:0 0 0 2px #fff}
+.d-two,.d-three{display:flex;gap:4px}.d-two .d-btn,.d-three .d-btn{flex:1}
+.d-card{background:#1F1F3D;border-radius:8px;padding:6px 8px;margin:5px 0;display:flex;flex-direction:column;gap:2px}.d-card small{color:#B7B7D1;font-size:8px}.d-card b{font-size:12px}.d-card.hlc{flex-direction:row;justify-content:space-between;align-items:center}.d-def{color:#FF5C39}
+.d-bar{display:block;height:5px;border-radius:3px;background:#2F2F55;overflow:hidden;text-decoration:none}.d-bar s{display:block;height:100%;background:#CFE8FF}
+.d-row{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #2F2F55}.d-ic{width:20px;height:20px;border-radius:6px;background:#1F1F3D;display:grid;place-items:center;color:#FF5C39;font-size:7px;font-weight:700}
+.d-tx{flex:1;display:flex;flex-direction:column}.d-tx small{color:#B7B7D1;font-size:7.5px}.d-am{font-weight:600}.d-am.pos{color:#CFE8FF}
+.d-search{display:flex;gap:4px;margin-bottom:4px}.d-search span{flex:1;background:#1F1F3D;border-radius:7px;padding:5px;color:#55557a}.d-search b{background:#1F1F3D;border-radius:7px;padding:5px}
+.d-nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;padding:6px 2px 10px;border-top:1px solid #2F2F55;background:#14142B;color:#B7B7D1;font-size:7.5px}.d-nav .on{color:#fff}
+.d-fab{width:24px;height:24px;border-radius:50%;background:#FF5C39;color:#14142B;display:grid;place-items:center;font-size:16px;margin-top:-10px}
+.d-dim{position:absolute;inset:0;background:#0008}
+.d-sheet{position:absolute;left:0;right:0;bottom:0;background:#1A1A36;border-radius:14px 14px 0 0;padding:6px 9px 14px}.d-grab{display:block;width:24px;height:3px;border-radius:2px;background:#2F2F55;margin:0 auto 6px}
+.help .d-p{color:#B7B7D1;font-size:8.5px;margin:2px 0}
+.d-share{position:absolute;left:5px;right:5px;bottom:5px;background:#f2f2f7;color:#111;border-radius:12px;padding:8px}.d-apps{display:flex;gap:8px;margin-bottom:6px}.d-apps span{width:22px;height:22px;border-radius:6px;color:#fff;display:grid;place-items:center;font-weight:700}
+.d-opt{background:#fff;padding:7px;border-bottom:1px solid #e5e5ea;font-size:9px}.d-opt:first-of-type{border-radius:8px 8px 0 0}.d-opt:last-child{border-radius:0 0 8px 8px}.d-opt.hl{background:#dbe8ff;font-weight:600}
+.d-toast{position:absolute;left:12px;right:12px;bottom:46px;background:#fff;color:#14142B;border-radius:8px;padding:7px 9px;font-weight:600;box-shadow:0 4px 14px #0007}
+.d-files,.d-wa,.d-addh{position:absolute;inset:0;background:#fff;color:#111;padding:16px 10px}.d-file{display:flex;gap:6px;align-items:center;padding:7px 4px;border-bottom:1px solid #eee}.d-file span{width:22px;height:26px;border-radius:4px;background:#eef2ff;display:grid;place-items:center;font-size:8px;color:#2D7CF6}.d-file.hl{background:#dbe8ff;border-radius:6px}
+.d-files~.d-btn{position:absolute;left:10px;right:10px;bottom:14px}
+.d-wa{background:#efe7dd}.d-bub{background:#d9fdd3;border-radius:8px;padding:8px;margin-top:10px;display:flex;gap:6px;align-items:center}.d-bub b{color:#2D7CF6}
+.d-safari{position:absolute;inset:0;bottom:30px;padding:14px 9px 0;overflow:hidden}.d-sbar{position:absolute;left:0;right:0;bottom:0;height:30px;background:#f2f2f7;color:#2D7CF6;display:flex;justify-content:space-around;align-items:center;font-size:12px}.d-shr{font-weight:700}
+.d-homes{position:absolute;inset:0;background:linear-gradient(160deg,#3b3b78,#14142B);display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:10px 4px;padding:26px 8px;text-align:center;font-size:7px}
+.d-homes div{display:flex;flex-direction:column;align-items:center;gap:2px}.d-app{width:30px;height:30px;border-radius:8px;background:#ffffff33}
+.d-kapp{background:#14142B;color:#FF5C39;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--h);font-weight:800;font-size:13px;line-height:1;box-shadow:0 0 0 1px #FF5C39}.d-kapp small{color:#fff;font-size:6px}
+.d-pop{animation:dpop .6s ease-out .3s both}@keyframes dpop{from{transform:scale(.3);opacity:0}}
+.d-addr{display:flex;gap:8px;align-items:center;margin:10px 0}.d-addb{position:absolute;top:12px;right:10px;color:#2D7CF6;font-weight:700}
+.d-xl{position:absolute;inset:0;background:#fff;color:#111;padding:14px 6px}.d-xlh{background:#107c41;color:#fff;font-weight:700;padding:6px;border-radius:5px;margin-bottom:5px}
+.d-xr{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-bottom:1px solid #ddd}.d-xr span{padding:4px 3px;border-right:1px solid #eee}.d-xr span+span{text-align:right}.d-xr.hd{background:#e8f3ec;font-weight:700}
+.d-tabs{position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;background:#f2f2f2;padding:4px;font-size:7.5px}.d-tabs span{padding:3px 5px}.d-tabs .on{background:#fff;color:#107c41;font-weight:700;border-bottom:2px solid #107c41}
+@media (prefers-reduced-motion:reduce){.d-tap{opacity:1}}
+
 .seg{display:flex;background:var(--card);border-radius:12px;padding:3px;margin:8px 0 18px}
 .seg button{flex:1;height:38px;border-radius:10px;font-size:14px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
@@ -340,6 +383,12 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 <div class="err" id="xErr"></div>
 <button type="button" class="btn pri" id="xGo" style="width:100%">Descargar</button>
 </div></div>
+<div class="sheet" id="bsheet" hidden>
+<div class="panel"><div class="grab"></div>
+<div class="phead"><h2 id="bTitle">Respaldo de tus datos</h2><button type="button" class="btn" id="bClose">Cerrar</button></div>
+<div id="bBody" style="font-size:15px;line-height:1.55"></div>
+<button type="button" class="btn pri" id="bGo" style="width:100%;margin-top:14px"></button>
+</div></div>
 <div id="toast" role="status"></div>
 <script type="application/json" id="pseed">[{"k": "pag", "t": "Pagos del mes", "kind": "out", "mes": "Este mes", "items": []}, {"k": "ing", "t": "Ingresos proyectados", "kind": "in", "mes": "Este mes", "items": []}, {"k": "tc", "t": "Tarjeta de crédito", "kind": "card", "items": []}]</script>
 <script type="application/json" id="seed">{"m": [], "cats": ["SALARIO", "INGRESO EXTRA", "INTERESES RECIBIDOS", "MERCADO", "ALIMENTACION", "COMIDA DE CALLE", "SALIDAS", "TRANSPORTE", "VEHICULO", "ARRIENDO", "ADMINISTRACION", "SERVICIOS PUBLICOS", "INTERNET Y CELULAR", "SUSCRIPCIONES", "SALUD", "EDUCACION", "ROPA", "ASEO PERSONAL", "TECNOLOGIA", "COSAS CASA", "FAMILIA", "REGALOS", "MASCOTAS", "VIAJES", "DEUDAS", "INTERESES PAGADOS", "AHORRO E INVERSION", "VARIOS"]}</script>
@@ -402,7 +451,7 @@ function render(){
   $('pLbl').textContent=perLbl(st.per);document.querySelector('.per').style.display=(st.view==='pagos'||st.view==='cfg')?'none':'';$('gear').setAttribute('aria-pressed',st.view==='cfg');
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+st.view);
   document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v===st.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(st.view==='home')home();else if(st.view==='list')list();else if(st.view==='pagos')pagos();else if(st.view==='cfg'){cfgView();$('bud').value=CFG.budget?fmt.format(CFG.budget):''}else stats();
+  if(st.view==='home')home();else if(st.view==='list')list();else if(st.view==='pagos')pagos();else if(st.view==='cfg'){cfgView();bkLast();$('bud').value=CFG.budget?fmt.format(CFG.budget):''}else stats();
 }
 function home(){
   budgetCard();{const lb=CFG.lastBk;const old=!lb||(Date.now()-new Date(lb+'T12:00'))/864e5>30;$('bkWarn').hidden=!(mine.length>=15&&old)}
@@ -635,7 +684,7 @@ $('budSave').addEventListener('click',()=>{CFG.budget=+$('bud').value.replace(/\
 $('dToday').addEventListener('click',()=>{$('fDate').value=today()});
 $('dYest').addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()-1);$('fDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
 $('fDup').addEventListener('click',()=>{const r=F.edit;if(!r)return;closeForm();openForm();F.t=r.g?'T':r.t;F.b=r.b;$('fAmt').value=fmt.format(Math.abs(Math.round(r.v)));$('fMot').value=r.mo;fillCats();$('fCat').value=r.c;paintForm();$('fTitle').textContent='Duplicar movimiento'});
-$('bkNow').addEventListener('click',()=>$('bkOut').click());
+
 
 // ---- Excel ----
 let xr='m';
@@ -688,16 +737,34 @@ $('xGo').addEventListener('click',async()=>{const rows=xRows();if(!rows.length){
 // ---- respaldo ----
 async function shareFile(name,text,type){return shareBlob(name,new Blob([text],{type}))}
 async function shareBlob(name,blob){const type=blob.type;const file=new File([blob],name,{type});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e.name==='AbortError')return}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true}}catch(e){if(e.name==='AbortError')return false}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-$('bkOut').addEventListener('click',()=>{const d=today();CFG.lastBk=d;saveCfg();$('bkWarn').hidden=true;shareFile('finanzas-respaldo-'+d+'.json',JSON.stringify({app:'mis-finanzas',v:1,fecha:d,mov:mine,pagos:pdb,cfg:CFG}),'application/json')});
+const step=(n,t)=>`<div style="display:flex;gap:12px;margin:10px 0"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#14142B;display:grid;place-items:center;font-weight:700;font-size:14px">${n}</span><span>${t}</span></div>`;
+let bMode='save';
+function openB(mode){bMode=mode;const sv=mode==='save';
+  $('bTitle').textContent=sv?'Guardar respaldo':'Restaurar respaldo';
+  $('bBody').innerHTML=sv?`<p class="mute" style="margin:0 0 6px">El respaldo es un archivo con todos tus datos: ${mine.length} movimientos, tus cuentas, categorías y pagos. Guárdalo fuera de la app para poder recuperarlo si pierdes o cambias el celular.</p>`+
+     step(1,'Toca <b>Crear respaldo</b>.')+step(2,'En el menú que aparece elige <b>Guardar en Archivos</b> y luego <b>iCloud Drive</b>. También puedes enviártelo por WhatsApp o correo.')+step(3,'Repite esto una vez al mes. Siempre usa el archivo más reciente.')
+   :`<p class="mute" style="margin:0 0 6px">Úsalo si cambiaste de celular, borraste los datos de Safari o reinstalaste la app.</p>`+
+     step(1,'Si el archivo está en WhatsApp o correo, ábrelo allá, toca <b>Compartir → Guardar en Archivos</b>.')+step(2,'Toca <b>Elegir archivo</b> y busca <b>finanzas-respaldo-fecha</b> en Recientes o iCloud Drive.')+step(3,'Tus movimientos, cuentas, categorías y pagos vuelven a aparecer. Lo que ya tenías no se borra: se combina.');
+  $('bGo').textContent=sv?'Crear respaldo':'Elegir archivo';$('bsheet').hidden=false}
+$('bkOut').addEventListener('click',()=>openB('save'));
+$('bkRest').addEventListener('click',()=>openB('restore'));
+$('bkNow').addEventListener('click',()=>openB('save'));
+$('bkWhy').addEventListener('click',()=>openB('save'));
+$('bClose').addEventListener('click',()=>$('bsheet').hidden=true);
+$('bsheet').addEventListener('click',e=>{if(e.target.id==='bsheet')$('bsheet').hidden=true});
+$('bGo').addEventListener('click',async()=>{if(bMode==='restore'){$('bsheet').hidden=true;$('bkIn').click();return}
+  const d=today();const ok=await shareFile('finanzas-respaldo-'+d+'.json',JSON.stringify({app:'mis-finanzas',v:1,fecha:d,mov:mine,pagos:pdb,cfg:CFG}),'application/json');if(ok===false)return;
+  CFG.lastBk=d;saveCfg();$('bkWarn').hidden=true;$('bsheet').hidden=true;bkLast();toast('Respaldo creado. Verifica que quedó guardado en Archivos.')});
+function bkLast(){$('bkLast').textContent=CFG.lastBk?'Último respaldo: '+new Date(CFG.lastBk+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}):'Aún no has guardado ningún respaldo.'}
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.mov))throw 0;const prevM=mine,prevP=pdb;
     const m=new Map(mine.map(r=>[r.id,r]));j.mov.forEach(r=>{if(r&&r.id&&r.f&&typeof r.v==='number')m.set(String(r.id),r)});mine=[...m.values()];
     if(j.pagos&&typeof j.pagos==='object')pdb={...pdb,...j.pagos};
     if(j.cfg&&j.cfg.D&&j.cfg.C&&j.cfg.banks)CFG=j.cfg;else{for(const r of j.mov){if(!r||!r.b)continue;canon(CFG.banks,r.b);if(!SKIP.has(r.c))canon(CFG[r.v>0?'C':'D'],r.c)}}saveCfg();saveLocal();try{localStorage.setItem(LK+'-pagos',JSON.stringify(pdb))}catch(x){}
     st.per=null;rebuild();toast(`Respaldo restaurado: ${j.mov.length} movimientos`,()=>{mine=prevM;pdb=prevP;saveLocal();try{localStorage.setItem(LK+'-pagos',JSON.stringify(pdb))}catch(x){}st.per=null;rebuild()})}
-  catch(x){toast('Ese archivo no es un respaldo válido')}});
+  catch(x){toast('Ese archivo no es un respaldo de esta app. Busca el que se llama finanzas-respaldo.')}});
 function pNum(t){t=String(t||'').replace(/[$\s]/g,'');if(!t)return NaN;const neg=/^[-−(]/.test(t);t=t.replace(/[-−()]/g,'');
   const lc=t.lastIndexOf(','),ld=t.lastIndexOf('.');let dec=-1;if(lc>-1&&ld>-1)dec=Math.max(lc,ld);else{const p=lc>-1?lc:ld;if(p>-1&&t.length-p-1!==3)dec=p}
   let ip=dec>-1?t.slice(0,dec):t,fp=dec>-1?t.slice(dec+1):'';ip=ip.replace(/[.,]/g,'');const v=parseFloat(ip+(fp?'.'+fp:''));return neg?-v:v}
@@ -750,7 +817,73 @@ $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(tsv);$('copyMsg').textContent=`Copiados ${rows.length}. Pégalos en tu hoja.`}
   catch(x){$('copyBox').hidden=false;$('copyBox').value=tsv;$('copyBox').select();$('copyMsg').textContent='Selecciona el texto y cópialo.'}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();$('xsheet').hidden=true;$('esheet').hidden=true;$('psheet').hidden=true;$('dsheet').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();$('bsheet').hidden=true;$('xsheet').hidden=true;$('esheet').hidden=true;$('psheet').hidden=true;$('dsheet').hidden=true}});
+
+// ---- ayuda con demostraciones animadas ----
+{
+const P={
+ top:(t='KABC')=>`<div class="d-top"><span class="d-k">K</span>${t==='KABC'?'ABC':''}<i class="d-gear"></i></div>`,
+ title:t=>`<div class="d-h">${t}</div>`,
+ big:(l,a,c='')=>`<div class="d-l">${l}</div><div class="d-big ${c}">${a}</div>`,
+ chips:(a,on=-1)=>`<div class="d-chips">${a.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`,
+ seg:(a,on)=>`<div class="d-seg">${a.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`,
+ btn:(t,pri=1,hl=0)=>`<div class="d-btn ${pri?'pri':''} ${hl?'hl':''}">${t}</div>`,
+ lab:t=>`<div class="d-lab">${t}</div>`,
+ inp:(t,ph=0)=>`<div class="d-in ${ph?'ph':''}">${t}</div>`,
+ rows:r=>r.map(([a,b,c,pos])=>`<div class="d-row"><span class="d-ic">${a.slice(0,2).toUpperCase()}</span><span class="d-tx"><b>${a}</b><small>${b}</small></span><span class="d-am ${pos?'pos':''}">${c}</span></div>`).join(''),
+ nav:(on=0)=>`<div class="d-nav">${['Inicio','Movim.','+','Análisis','Pagos'].map((x,i)=>x==='+'?'<span class="d-fab">+</span>':`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`,
+ sheet:h=>`<div class="d-dim"></div><div class="d-sheet"><i class="d-grab"></i>${h}</div>`,
+ share:(hl,opts)=>`<div class="d-dim"></div><div class="d-share"><div class="d-apps"><span style="background:#25D366">W</span><span style="background:#2D7CF6">M</span><span style="background:#8E8E93">A</span></div>${opts.map((o,i)=>`<div class="d-opt ${i===hl?'hl':''}">${o}</div>`).join('')}</div>`,
+ toast:t=>`<div class="d-toast">${t}</div>`,
+ files:(hl)=>`<div class="d-files"><div class="d-h" style="color:#111">Recientes</div>${['finanzas-respaldo-2026-12-13','finanzas-respaldo-2026-11-10','Foto 0231.jpg'].map((f,i)=>`<div class="d-file ${i===hl?'hl':''}"><span>${i<2?'{ }':'▣'}</span>${f}</div>`).join('')}</div>`,
+ safari:(inner,bar=1)=>`<div class="d-safari">${inner}</div>${bar?'<div class="d-sbar"><span>‹</span><span>›</span><span class="d-shr">⬆</span><span>▢</span></div>':''}`,
+ home:(newIcon)=>`<div class="d-homes">${['Fotos','Mapas','Notas','Clima','Reloj','Correo','WhatsApp'].map(a=>`<div><span class="d-app"></span>${a}</div>`).join('')}${newIcon?`<div class="d-pop"><span class="d-app d-kapp">K<small>ABC</small></span>KABC</div>`:''}</div>`,
+ wa:()=>`<div class="d-wa"><div class="d-h" style="color:#111">Yo (notas)</div><div class="d-bub"><b>{ }</b> finanzas-respaldo-2026-12-13.json</div></div>`
+};
+const home=(extra='')=>P.top()+P.big('Disponible total','$2.450.000')+P.chips(['Efectivo $350 mil','Nequi $2,1 M'])+'<div class="d-card"><small>Gastos del mes</small><b>$820 mil</b></div>'+extra+P.nav(0);
+const form=(o={})=>P.title(o.title||'Nuevo movimiento')+P.seg(['Gasto','Ingreso','Transf.'],o.seg??0)+`<div class="d-amt">$ ${o.amt||'<span class="ph">0</span>'}</div>`+
+  (o.seg===2?P.lab('Desde')+P.chips(['Bancolombia','Nequi','Efectivo'],o.from??-1)+P.lab('Hacia')+P.chips(['Nequi','Efectivo','Nu'],o.to??-1)
+   :P.lab('Categoría')+P.chips(o.seg===1?['Salario','Saldo inicial','Ventas']:['Mercado','Transporte','Salud'],o.cat??-1)+P.lab('Cuenta')+P.chips(['Efectivo','Bancolombia','Nequi'],o.acc??-1))+
+  P.lab('Fecha')+P.chips(['Hoy','Ayer','13/12/2026'],0)+P.btn('Guardar',1,o.save);
+const listS=(x='')=>P.top()+'<div class="d-search"><span>Buscar…</span><b>⬇ Excel</b></div>'+P.chips(['Todos','Bancolombia','Nequi'],0)+P.rows([['Mercado','Mercado · Nequi','−$85.000'],['Uber','Transporte · Nu','−$12.400'],['Salario','Salario · Bancolombia','+$3,2 M',1]])+P.nav(1)+x;
+const cfgS=(x='')=>P.top()+P.title('Ajustes')+P.lab('Mis cuentas')+'<div class="d-card">Efectivo<br>Bancolombia<br>Nequi</div>'+P.lab('Copia de seguridad')+'<div class="d-two">'+P.btn('Guardar respaldo',1,x==='g')+P.btn('Restaurar respaldo',0,x==='r')+'</div>'+P.nav(-1);
+
+const HELP=[
+ {q:'Registrar un gasto o ingreso',t:'Toca el botón + de abajo, escribe el valor, elige la categoría y la cuenta, y toca Guardar. La fecha es hoy por defecto; usa Ayer o cámbiala si hace falta. La descripción es opcional.',
+  d:[[home(),'Toca el botón + de abajo','.d-fab'],[form({amt:'25.000'}),'Escribe el valor','.d-amt'],[form({amt:'25.000',cat:0}),'Elige la categoría','.d-chips@0 .on'],[form({amt:'25.000',cat:0,acc:2}),'Elige la cuenta','.d-chips@1 .on'],[form({amt:'25.000',cat:0,acc:2,save:1}),'Toca Guardar','.d-btn.hl'],[home(P.toast('Movimiento guardado ✓')),'¡Listo! Ya quedó registrado',null]]},
+ {q:'Empezar con lo que tengo hoy',t:'Por cada cuenta registra un Ingreso con la categoría Saldo inicial y el dinero que tiene hoy. Así el Disponible total coincide con tu realidad desde el primer día.',
+  d:[[home(),'Toca el botón +','.d-fab'],[form({seg:1}),'Elige Ingreso','.d-seg .on'],[form({seg:1,amt:'1.500.000',cat:1}),'Valor de hoy y categoría Saldo inicial','.d-chips@0 .on'],[form({seg:1,amt:'1.500.000',cat:1,acc:1,save:1}),'Elige la cuenta y Guarda','.d-btn.hl'],[home(P.toast('Repite por cada cuenta')),'Repite con cada cuenta',null]]},
+ {q:'Pasar plata entre cuentas',t:'Usa Transferencia: no cuenta como gasto ni como ingreso, solo mueve el saldo de una cuenta a otra. Sirve también para registrar el pago de la tarjeta de crédito.',
+  d:[[home(),'Toca el botón +','.d-fab'],[form({seg:2}),'Elige Transferencia','.d-seg .on'],[form({seg:2,amt:'200.000',from:1}),'Escribe el valor y la cuenta de origen','.d-chips@0 .on'],[form({seg:2,amt:'200.000',from:1,to:0}),'Elige la cuenta destino','.d-chips@1 .on'],[form({seg:2,amt:'200.000',from:1,to:0,save:1}),'Toca Guardar','.d-btn.hl']]},
+ {q:'Corregir o borrar un movimiento',t:'En Movimientos toca el movimiento. Puedes cambiar cualquier dato, duplicarlo para repetirlo o eliminarlo. Si te equivocas, toca Deshacer en el aviso que aparece abajo.',
+  d:[[home(),'Ve a Movimientos','.d-nav span@1'],[listS(),'Toca el movimiento','.d-row@0'],[listS(P.sheet(P.title('Editar movimiento')+'<div class="d-amt">$ 85.000</div>'+'<div class="d-three">'+P.btn('Eliminar',0)+P.btn('Duplicar',0)+P.btn('Guardar',1,1)+'</div>')),'Cámbialo y Guarda, o Elimina / Duplica','.d-btn.hl'],[listS(P.toast('Movimiento eliminado <b style="color:#E2401C">Deshacer</b>')),'¿Error? Toca Deshacer','.d-toast b']]},
+ {q:'Sacar mis datos a Excel',t:'En Movimientos toca Excel (o en Ajustes, Descargar Excel). Elige Mes, Año o Todo y toca Descargar. Luego guárdalo en Archivos o envíalo por WhatsApp o correo. Trae resumen mensual, movimientos, categorías, cuentas y pagos.',
+  d:[[listS(),'En Movimientos toca Excel','.d-search b'],[listS(P.sheet(P.title('Descargar Excel')+P.seg(['Mes','Año','Todo'],1)+'<p class="d-p">Resumen, Movimientos, Categorías, Cuentas y Pagos</p>'+P.btn('Descargar',1,1))),'Elige el periodo y toca Descargar','.d-btn.hl'],[listS(P.share(0,['Guardar en Archivos','Abrir en Excel','Copiar'])),'Guárdalo o compártelo','.d-opt.hl'],[`<div class="d-xl"><div class="d-xlh">Finanzas 2026.xlsx</div>${['Mes|Ingresos|Gastos','Enero|3,2 M|2,1 M','Febrero|3,2 M|1,8 M','Marzo|3,4 M|2,4 M','Total|9,8 M|6,3 M'].map((r,i)=>`<div class="d-xr ${i?'':'hd'}">${r.split('|').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}<div class="d-tabs"><span class="on">Resumen</span><span>Movimientos</span><span>Categorías</span></div></div>`,'Ábrelo en Excel o Numbers',null]]},
+ {q:'Guardar un respaldo',t:'Ve a Ajustes, toca Guardar respaldo y luego Crear respaldo. En el menú elige Guardar en Archivos → iCloud Drive (o envíatelo por WhatsApp o correo). Hazlo una vez al mes.',
+  d:[[home(),'Toca el engranaje de Ajustes','.d-gear'],[cfgS('g'),'Toca Guardar respaldo','.d-btn.hl'],[cfgS()+P.sheet(P.title('Guardar respaldo')+'<p class="d-p">Archivo con todos tus datos</p>'+P.btn('Crear respaldo',1,1)),'Toca Crear respaldo','.d-btn.hl'],[cfgS()+P.share(0,['Guardar en Archivos','Copiar','Imprimir']),'Elige Guardar en Archivos','.d-opt.hl'],[`<div class="d-files"><div class="d-h" style="color:#111">iCloud Drive</div><div class="d-file hl"><span>{ }</span>finanzas-respaldo-2026-12-13</div></div>`+P.btn('Guardar',1,1),'Guárdalo en iCloud Drive','.d-btn.hl']]},
+ {q:'Recuperar mis datos (celular nuevo o datos borrados)',t:'1. Si el archivo está en WhatsApp o correo, ábrelo y toca Compartir → Guardar en Archivos. 2. En la app ve a Ajustes → Restaurar respaldo → Elegir archivo. 3. Elige el finanzas-respaldo más reciente. Tus datos vuelven a aparecer.',
+  d:[[P.wa(),'¿Lo tienes en WhatsApp? Ábrelo','.d-bub'],[P.wa()+P.share(0,['Guardar en Archivos','Copiar']),'Compartir → Guardar en Archivos','.d-opt.hl'],[cfgS('r'),'En la app: Ajustes → Restaurar respaldo','.d-btn.hl'],[cfgS()+P.sheet(P.title('Restaurar respaldo')+'<p class="d-p">Busca finanzas-respaldo</p>'+P.btn('Elegir archivo',1,1)),'Toca Elegir archivo','.d-btn.hl'],[P.files(0),'Elige el respaldo más reciente','.d-file.hl'],[home(P.toast('Respaldo restaurado ✓')),'¡Tus datos volvieron!',null]]},
+ {q:'Instalar la app en el iPhone',t:'Abre el enlace en Safari, toca el botón Compartir (cuadro con flecha), elige Agregar a pantalla de inicio y toca Agregar. La app queda con su ícono y funciona sin internet.',
+  d:[[P.safari(home().replace(P.nav(0),'')),'Abre el enlace en Safari y toca Compartir','.d-shr'],[P.safari(home().replace(P.nav(0),''),0)+P.share(1,['Copiar','Agregar a pantalla de inicio','Agregar a favoritos']),'Agregar a pantalla de inicio','.d-opt.hl'],[`<div class="d-addh"><div class="d-h" style="color:#111">Agregar a inicio</div><div class="d-addr"><span class="d-app d-kapp">K<small>ABC</small></span><b>KABC</b></div><div class="d-addb">Agregar</div></div>`,'Toca Agregar','.d-addb'],[P.home(1),'¡Listo! Ábrela desde el ícono','.d-pop .d-app']]},
+ {q:'Definir un presupuesto mensual',t:'En Inicio toca Definir (o ve a Ajustes → Presupuesto mensual), escribe cuánto quieres gastar como máximo al mes y guarda. Verás cuánto te queda y cuánto puedes gastar por día.',
+  d:[[home('<div class="d-card hlc"><small>Define un presupuesto</small><b class="d-def">Definir</b></div>'),'En Inicio toca Definir','.d-def'],[cfgS().replace('Mis cuentas','Presupuesto mensual').replace('Efectivo<br>Bancolombia<br>Nequi','$ 2.000.000'),'Escribe tu tope mensual y Guarda','.d-card'],[home('<div class="d-card"><small>Presupuesto del mes</small><b>Te quedan $1,2 M</b><u class="d-bar"><s style="width:41%"></s></u><small>Puedes gastar $70 mil por día</small></div>'),'Controla cuánto te queda',null]]}
+];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=document.querySelector('.help');
+box.innerHTML=HELP.map((h,i)=>`<details data-q="${i}"><summary>${h.q}</summary><div class="d-wrap"><div class="d-phone"><div class="d-scr"></div><span class="d-tap" hidden></span></div><div class="d-cap"></div><div class="d-ctl"><button type="button" data-a="prev" aria-label="Paso anterior">‹</button><span class="d-dots"></span><button type="button" data-a="play" aria-label="Pausar">❚❚</button><button type="button" data-a="next" aria-label="Paso siguiente">›</button></div></div><p>${h.t}</p></details>`).join('');
+const run=new Map();
+function show(el,i,k){const h=HELP[i],n=h.d.length;k=(k+n)%n;const[st,cap,tap]=h.d[k];const s=run.get(el)||{};s.k=k;run.set(el,s);
+  const scr=el.querySelector('.d-scr');scr.innerHTML=st;scr.classList.remove('d-in2');void scr.offsetWidth;scr.classList.add('d-in2');
+  el.querySelector('.d-cap').innerHTML=`<b>${k+1}.</b> ${cap}`;el.querySelector('.d-dots').innerHTML=h.d.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('');
+  const t=el.querySelector('.d-tap');let tg=null;if(tap){const m=tap.split('@');if(m.length>1){const[ix,...rest]=m[1].split(' ');const b0=scr.querySelectorAll(m[0])[+ix];tg=b0&&(rest.length?b0.querySelector(rest.join(' ')):b0)}else tg=scr.querySelector(tap)}
+  if(tg){const pr=el.querySelector('.d-phone').getBoundingClientRect(),r=tg.getBoundingClientRect();t.hidden=false;t.style.left=(r.left-pr.left+r.width/2-7)+'px';t.style.top=(r.top-pr.top+r.height/2-7)+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}else t.hidden=true}
+function play(el,i,on){const s=run.get(el)||{};clearInterval(s.iv);s.iv=null;if(on&&!RM)s.iv=setInterval(()=>show(el,i,(run.get(el).k||0)+1),2600);run.set(el,s);
+  el.querySelector('[data-a=play]').textContent=s.iv?'❚❚':'▶';el.querySelector('[data-a=play]').setAttribute('aria-label',s.iv?'Pausar':'Reproducir')}
+box.querySelectorAll('details').forEach(d=>{const i=+d.dataset.q;
+  d.addEventListener('toggle',()=>{if(d.open){show(d,i,0);play(d,i,true)}else play(d,i,false)});
+  d.querySelector('.d-ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=run.get(d).k||0;
+    if(b.dataset.a==='play')return play(d,i,!run.get(d).iv);play(d,i,false);show(d,i,k+(b.dataset.a==='next'?1:-1))})});
+}
 
 rebuild();connect();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

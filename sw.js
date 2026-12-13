@@ -1,4 +1,4 @@
-const C = 'finanzas-v4';
+const C = 'finanzas-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './xlsx.full.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
