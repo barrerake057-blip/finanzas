@@ -1,0 +1,23 @@
+MIS FINANZAS - App instalable para iPhone y Android
+
+CÓMO PUBLICARLA GRATIS (GitHub Pages)
+1. Crea una cuenta en github.com (gratis).
+2. Toca "+" > "New repository". Nombre: finanzas. Marca "Public". Crear.
+3. En el repositorio: "Add file" > "Upload files". Arrastra TODOS los archivos
+   de esta carpeta (index.html, sw.js, manifest.json y los .png). "Commit changes".
+4. Settings > Pages > Source: "Deploy from a branch" > Branch: main / (root) > Save.
+5. En 1-2 minutos tu app queda en: https://TU-USUARIO.github.io/finanzas/
+
+CÓMO INSTALARLA EN EL IPHONE
+1. Abre el enlace en Safari.
+2. Compartir > "Agregar a pantalla de inicio" > Agregar.
+3. Ábrela desde el ícono: pantalla completa y funciona sin internet.
+
+TUS DATOS
+- Se guardan solo en el celular de cada persona. Nadie más los ve.
+- Usa "Guardar respaldo" (pestaña Movimientos) de vez en cuando.
+- Para pasarte a otro celular: "Restaurar respaldo" con ese archivo.
+
+ACTUALIZAR LA APP
+Sube el index.html nuevo al repositorio. Si cambias otros archivos, cambia
+'finanzas-v1' por 'finanzas-v2' en sw.js para que los celulares lo recarguen.
