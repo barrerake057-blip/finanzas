@@ -696,42 +696,112 @@ $('xlsBtn').addEventListener('click',openX);$('xlsBtn2').addEventListener('click
 $('xClose').addEventListener('click',()=>$('xsheet').hidden=true);
 $('xsheet').addEventListener('click',e=>{if(e.target.id==='xsheet')$('xsheet').hidden=true});
 $('xRange').addEventListener('click',e=>{const b=e.target.closest('button');if(b){xr=b.dataset.r;xPaint()}});
-function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='xlsx.full.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+function loadXLSX(){return window.ExcelJS?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='exceljs.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
 const tipoTxt=r=>r.c==='SALDO INICIAL'?'Saldo inicial':r.c==='TRANSF. INTERBANCARIA'?'Transferencia':r.v>0?'Ingreso':'Gasto';
+async function buildXlsx(rows,label){
+  const C={ink:'FF14142B',coral:'FFFF5C39',sky:'FFCFE8FF',cloud:'FFF4F6FB',line:'FFDDE1EC',mute:'FF6B6B85',white:'FFFFFFFF',green:'FF16805A',red:'FFD93A1A',coralL:'FFFFE4DC',greenL:'FFE3F5EC',grayL:'FFEDEDF3'};
+  const F='Arial',MONEY='"$"#,##0;[Red]-"$"#,##0;"$"0',PCT='0%';
+  const wb=new ExcelJS.Workbook();wb.creator='KABC · El ABC de tus finanzas';wb.created=new Date();wb.calcProperties.fullCalcOnLoad=true;
+  const fx=(f,r)=>({formula:f,result:r});
+  let logo=null;try{const b=await (await fetch('icon-192.png')).arrayBuffer();let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));logo=wb.addImage({base64:btoa(s),extension:'png'})}catch(e){}
+  const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+  const gen=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+  function sheet(name,title,cols,landscape){
+    const ws=wb.addWorksheet(name,{views:[{showGridLines:false}],properties:{tabColor:{argb:C.coral}},pageSetup:{orientation:landscape?'landscape':'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
+    ws.columns=[{width:9},...cols.map(w=>({width:w}))];const n=Math.max(cols.length+1,9);
+    ws.getRow(1).height=34;ws.getRow(2).height=22;ws.getRow(3).height=5;
+    for(let c=1;c<=n;c++){ws.getCell(1,c).fill=fill(C.ink);ws.getCell(2,c).fill=fill(C.ink);ws.getCell(3,c).fill=fill(C.coral)}
+    if(logo!==null)ws.addImage(logo,{tl:{col:0.12,row:0.12},ext:{width:50,height:50}});
+    const t=ws.getCell('B1');t.value=title;t.font={name:F,size:17,bold:true,color:{argb:C.white}};t.alignment={vertical:'bottom'};
+    const s=ws.getCell('B2');s.value=`KABC · El ABC de tus finanzas  |  ${label}  |  Generado el ${gen}`;s.font={name:F,size:9,color:{argb:C.sky}};s.alignment={vertical:'middle'};
+    ws.headerFooter.oddFooter='&L&8KABC · El ABC de tus finanzas&R&8Página &P de &N';
+    return ws}
+  function section(ws,r,text,n){const c=ws.getCell(r,2);c.value=text;c.font={name:F,size:12,bold:true,color:{argb:C.ink}};ws.getRow(r).height=22;
+    for(let i=2;i<=n+1;i++)ws.getCell(r,i).border={bottom:{style:'medium',color:{argb:C.coral}}}}
+  function head(ws,r,labels,start=2){labels.forEach((l,i)=>{const c=ws.getCell(r,start+i);c.value=l;c.fill=fill(C.ink);c.font={name:F,size:10,bold:true,color:{argb:C.white}};c.alignment={vertical:'middle',horizontal:i?'center':'left',indent:i?0:1}});ws.getRow(r).height=22}
+  function body(ws,r,vals,fmts,zebra,start=2){vals.forEach((v,i)=>{const c=ws.getCell(r,start+i);c.value=v;c.font={name:F,size:10,color:{argb:C.ink}};
+    if(fmts&&fmts[i])c.numFmt=fmts[i];c.alignment={vertical:'middle',horizontal:fmts&&fmts[i]&&fmts[i]!=='@'?'right':'left',indent:i?0:1};
+    c.border={bottom:{style:'thin',color:{argb:C.line}}};if(zebra)c.fill=fill(C.cloud)});ws.getRow(r).height=18}
+  function total(ws,r,vals,fmts,start=2){vals.forEach((v,i)=>{const c=ws.getCell(r,start+i);c.value=v;c.font={name:F,size:10,bold:true,color:{argb:C.ink}};if(fmts&&fmts[i])c.numFmt=fmts[i];
+    c.alignment={vertical:'middle',horizontal:i?'right':'left',indent:i?0:1};c.fill=fill(C.sky);c.border={top:{style:'thin',color:{argb:C.ink}}}});ws.getRow(r).height=20}
+  const signColor=(ws,ref)=>ws.addConditionalFormatting({ref,rules:[{type:'cellIs',operator:'lessThan',formulae:['0'],style:{font:{color:{argb:C.red},bold:true}}},{type:'cellIs',operator:'greaterThan',formulae:['0'],style:{font:{color:{argb:C.green},bold:true}}}]});
+  const bar=(ws,ref,color)=>ws.addConditionalFormatting({ref,rules:[{type:'dataBar',minLength:0,maxLength:100,gradient:false,cfvo:[{type:'num',value:0},{type:'max'}],color:{argb:color}}]});
+
+  const ps=[...new Set(rows.map(r=>r.p))].sort();
+  // ===== Resumen =====
+  const R=sheet('Resumen','Resumen financiero',[21,21,21,21,14],false);
+  const mStart=12,mEnd=mStart+ps.length-1,mTot=mEnd+1;
+  section(R,5,'Indicadores del periodo',5);
+  const MS=ps.map(p=>sums(rows.filter(r=>r.p===p)));const TI=MS.reduce((a,x)=>a+x.i,0),TO=MS.reduce((a,x)=>a+x.o,0);
+  const kp=[['Ingresos',fx(`C${mTot}`,TI),MONEY,C.green],['Gastos',fx(`D${mTot}`,TO),MONEY,C.coral],['Ahorro',fx(`E${mTot}`,TI-TO),MONEY,C.ink],['% de ahorro',fx(`IF(C${mTot}=0,0,E${mTot}/C${mTot})`,TI?(TI-TO)/TI:0),PCT,C.ink]];
+  R.getRow(6).height=8;R.getRow(7).height=18;R.getRow(8).height=32;R.getRow(9).height=8;
+  kp.forEach(([l,f,fmt,col],i)=>{const c1=R.getCell(7,2+i),c2=R.getCell(8,2+i);
+    [c1,c2].forEach(c=>{c.fill=fill(C.cloud);c.border={left:{style:'thick',color:{argb:col}}}});
+    c1.value=l;c1.font={name:F,size:9,color:{argb:C.mute}};c1.alignment={indent:2,vertical:'bottom'};
+    c2.value=f;c2.numFmt=fmt;c2.font={name:F,size:14,bold:true,color:{argb:col}};c2.alignment={indent:2,vertical:'middle',horizontal:'left'}});
+  section(R,10,'Mes a mes',5);
+  head(R,11,['Mes','Ingresos','Gastos','Ahorro','% gastado']);
+  ps.forEach((p,k)=>{const s2=MS[k],r=mStart+k;body(R,r,[perLbl(p),s2.i,s2.o,fx(`C${r}-D${r}`,s2.i-s2.o),fx(`IF(C${r}=0,0,D${r}/C${r})`,s2.i?s2.o/s2.i:0)],[null,MONEY,MONEY,MONEY,PCT],k%2)});
+  total(R,mTot,['Total',fx(`SUM(C${mStart}:C${mEnd})`,TI),fx(`SUM(D${mStart}:D${mEnd})`,TO),fx(`SUM(E${mStart}:E${mEnd})`,TI-TO),fx(`IF(C${mTot}=0,0,D${mTot}/C${mTot})`,TI?TO/TI:0)],[null,MONEY,MONEY,MONEY,PCT]);
+  signColor(R,`E${mStart}:E${mTot}`);bar(R,`F${mStart}:F${mEnd}`,C.coral);
+  const top=catTot(rows,-1).slice(0,8),tS=mTot+3;const tg=top.reduce((a,x)=>a+x[1],0)||1;const allG=sums(rows).o||1;
+  section(R,tS-1,'¿En qué se va tu plata? (top 8 categorías)',5);
+  head(R,tS,['Categoría','Total','% del gasto']);
+  top.forEach(([c,v],k)=>body(R,tS+1+k,[nice(c),v,v/allG],[null,MONEY,PCT],k%2));
+  if(top.length)bar(R,`D${tS+1}:D${tS+top.length}`,C.coral);
+  const ft=R.getCell(tS+top.length+3,2);ft.value='Generado con KABC · El ABC de tus finanzas · @kabc.finanzas';ft.font={name:F,size:9,italic:true,color:{argb:C.mute}};
+  // ===== Movimientos =====
+  const M=sheet('Movimientos','Movimientos',[12,14,15,32,24,18,16],true);
+  head(M,5,['Fecha','Mes','Tipo','Descripción','Categoría','Cuenta','Valor']);
+  const tipoFill={Gasto:C.coralL,Ingreso:C.sky,Transferencia:C.grayL,'Saldo inicial':C.greenL};
+  rows.forEach((r,k)=>{const[y,m,d]=r.f.split('-').map(Number);const row=6+k;const tp=tipoTxt(r);
+    body(M,row,[new Date(Date.UTC(y,m-1,d)),perLbl(r.p),tp,r.mo||nice(r.c),nice(r.c),nice(r.b),r.v],['dd/mm/yyyy',null,null,null,null,null,MONEY],k%2);
+    const tc=M.getCell(row,4);tc.fill=fill(tipoFill[tp]||C.grayL);tc.alignment={horizontal:'center',vertical:'middle'};tc.font={name:F,size:9,bold:true,color:{argb:C.ink}};
+    M.getCell(row,3).alignment={horizontal:'center',vertical:'middle'}});
+  const mL=5+rows.length;
+  total(M,mL+1,['Total (filtrado)','','','','','',fx(`SUBTOTAL(109,H6:H${mL})`,rows.reduce((a,x)=>a+x.v,0))],[null,null,null,null,null,null,MONEY]);
+  M.autoFilter={from:{row:5,column:2},to:{row:mL,column:8}};M.views=[{state:'frozen',ySplit:5,showGridLines:false}];signColor(M,`H6:H${mL+1}`);
+  // ===== Gastos por categoría =====
+  const cs=catTot(rows,-1).map(x=>x[0]);
+  const G=sheet('Gastos por categoría','Gastos por categoría, mes a mes',[24,...ps.map(()=>12),14,11],true);
+  head(G,5,['Categoría',...ps.map(p=>MC[+p.slice(5)-1]+' '+p.slice(2,4)),'Total','%']);
+  const lastC=2+ps.length;const colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  const gT=6+cs.length;const GV=cs.map(c=>ps.map(p=>rows.filter(x=>x.p===p&&x.c===c&&x.v<0&&isStat(x)).reduce((s,x)=>s-x.v,0)));const GT=GV.map(v=>v.reduce((a,b)=>a+b,0)),GG=GT.reduce((a,b)=>a+b,0);
+  cs.forEach((c,k)=>{const r=6+k;const vals=GV[k];
+    body(G,r,[nice(c),...vals,fx(`SUM(${colL(2)}${r}:${colL(lastC-1)}${r})`,GT[k]),fx(`IF($${colL(lastC)}$${gT}=0,0,${colL(lastC)}${r}/$${colL(lastC)}$${gT})`,GG?GT[k]/GG:0)],[null,...ps.map(()=>MONEY),MONEY,PCT],k%2);
+    G.getCell(r,lastC+1).font={name:F,size:10,bold:true,color:{argb:C.ink}}});
+  if(cs.length){total(G,gT,['Total',...ps.map((_,i)=>fx(`SUM(${colL(i+2)}6:${colL(i+2)}${gT-1})`,GV.reduce((a,v)=>a+v[i],0))),fx(`SUM(${colL(lastC)}6:${colL(lastC)}${gT-1})`,GG),1],[null,...ps.map(()=>MONEY),MONEY,PCT]);
+    G.addConditionalFormatting({ref:`C6:${colL(lastC-1)}${gT-1}`,rules:[{type:'colorScale',cfvo:[{type:'num',value:0},{type:'max'}],color:[{argb:C.white},{argb:'FFFF8A6E'}]}]});
+    bar(G,`${colL(lastC+1)}6:${colL(lastC+1)}${gT-1}`,C.coral)}
+  G.views=[{state:'frozen',xSplit:2,ySplit:5,showGridLines:false}];
+  // ===== Ingresos por categoría =====
+  const ci=catTot(rows,1);const I=sheet('Ingresos por categoría','Ingresos por categoría',[30,18,14],false);
+  head(I,5,['Categoría','Total','%']);const ti=ci.reduce((s,x)=>s+x[1],0)||1;
+  ci.forEach(([c,v],k)=>body(I,6+k,[nice(c),v,v/ti],[null,MONEY,PCT],k%2));
+  if(ci.length){total(I,6+ci.length,['Total',fx(`SUM(C6:C${5+ci.length})`,ci.reduce((s,x)=>s+x[1],0)),1],[null,MONEY,PCT]);bar(I,`D6:D${5+ci.length}`,'FF6FA8DC')}
+  // ===== Cuentas =====
+  const lastP=ps[ps.length-1];const bal={};all.filter(r=>r.p<=lastP).forEach(r=>bal[r.b]=(bal[r.b]||0)+r.v);const acc=Object.entries(bal).sort((a,b)=>b[1]-a[1]);
+  const A=sheet('Cuentas','Saldos por cuenta',[24,30,14],false);
+  head(A,5,['Cuenta','Saldo al cierre de '+perLbl(lastP),'% del total']);const at=acc.reduce((s,x)=>s+Math.max(0,x[1]),0)||1;
+  acc.forEach(([b,v],k)=>body(A,6+k,[nice(b),v,Math.max(0,v)/at],[null,MONEY,PCT],k%2));
+  if(acc.length){total(A,6+acc.length,['Total',fx(`SUM(C6:C${5+acc.length})`,acc.reduce((s,x)=>s+x[1],0)),''],[null,MONEY,null]);bar(A,`D6:D${5+acc.length}`,'FF6FA8DC');signColor(A,`C6:C${6+acc.length}`)}
+  // ===== Presupuesto =====
+  const gs=groups();const P=sheet('Presupuesto','Presupuesto',[32,16,10,16,13],false);let r=5;
+  gs.forEach(g=>{if(!g.items.length)return;section(P,r,g.t+(g.mes?' · '+g.mes:''),5);r++;const sal=g.kind==='saldo';
+    head(P,r,['Concepto',sal?'Valor / abono':'Valor','Cuotas',sal?'Movimiento':'Valor a pagar','Estado']);r++;const r0=r;
+    g.items.forEach((it,k)=>{const v=sal&&k>0?-it.v:itemVal(g,it);body(P,r,[it.n,it.v,g.kind==='cuotas'?(it.q||1):'',v,it.ok?(g.kind==='in'?'Recibido':'Pagado'):'Pendiente'],[null,MONEY,'0',MONEY,null],k%2);
+      const e=P.getCell(r,6);e.fill=fill(it.ok?C.greenL:C.coralL);e.font={name:F,size:9,bold:true,color:{argb:it.ok?C.green:C.red}};e.alignment={horizontal:'center',vertical:'middle'};r++});
+    total(P,r,[sal?'Saldo pendiente':g.kind==='cuotas'?'Total por cuota':'Total','','',fx(`SUM(E${r0}:E${r-1})`,gTot(g)),''],[null,null,null,MONEY,null]);r+=3});
+  if(r===5){P.getCell('B5').value='Aún no tienes listas de presupuesto en la app.';P.getCell('B5').font={name:F,size:10,italic:true,color:{argb:C.mute}}}
+  wb.views=[{activeTab:0}];
+  return wb.xlsx.writeBuffer();
+}
 $('xGo').addEventListener('click',async()=>{const rows=xRows();if(!rows.length){$('xErr').textContent='No hay movimientos en ese periodo.';return}
   $('xGo').disabled=true;$('xGo').textContent='Preparando…';
-  try{await loadXLSX();const X=XLSX,wb=X.utils.book_new(),NF='#,##0;[Red]-#,##0',PF='0%';
-    const sheet=(aoa,cols,numCols,pctCols)=>{const ws=X.utils.aoa_to_sheet(aoa,{cellDates:true});ws['!cols']=cols.map(w=>({wch:w}));const rg=X.utils.decode_range(ws['!ref']);
-      for(let R=1;R<=rg.e.r;R++){(numCols||[]).forEach(C=>{const c=ws[X.utils.encode_cell({r:R,c:C})];if(c&&c.t==='n')c.z=NF});(pctCols||[]).forEach(C=>{const c=ws[X.utils.encode_cell({r:R,c:C})];if(c&&c.t==='n')c.z=PF})}
-      return ws};
-    // Movimientos
-    const mv=[['Fecha','Año','Mes','Tipo','Descripción','Categoría','Cuenta','Valor']];
-    rows.forEach(r=>{const[y,m,d]=r.f.split('-').map(Number);mv.push([new Date(y,m-1,d,12),+r.p.slice(0,4),nice(MES[+r.p.slice(5)-1]),tipoTxt(r),r.mo,nice(r.c),nice(r.b),r.v])});
-    const wsM=sheet(mv,[12,6,12,14,30,24,16,14],[7]);for(let i=1;i<mv.length;i++){const c=wsM['A'+(i+1)];if(c)c.z='dd/mm/yyyy'}wsM['!autofilter']={ref:'A1:H'+mv.length};
-    // Resumen mensual
-    const ps=[...new Set(rows.map(r=>r.p))].sort();const rs=[['Mes','Ingresos','Gastos','Ahorro','% gastado']];
-    ps.forEach(p=>{const s2=sums(rows.filter(r=>r.p===p));rs.push([perLbl(p),s2.i,s2.o,s2.i-s2.o,s2.i?s2.o/s2.i:0])});
-    const n=rs.length;rs.push(['Total',{f:`SUM(B2:B${n})`},{f:`SUM(C2:C${n})`},{f:`SUM(D2:D${n})`},{f:`IF(B${n+1}=0,0,C${n+1}/B${n+1})`}]);
-    const wsR=sheet(rs,[18,16,16,16,11],[1,2,3],[4]);['B','C','D'].forEach(c=>{wsR[c+(n+1)].z=NF});wsR['E'+(n+1)].z=PF;
-    // Gastos por categoría (categoría x mes)
-    const cs=catTot(rows,-1).map(x=>x[0]);const gc=[['Categoría',...ps.map(p=>MC[+p.slice(5)-1]+' '+p.slice(0,4)),'Total','% del gasto']];
-    const tot=rows.filter(r=>isStat(r)&&r.v<0).reduce((s,r)=>s-r.v,0);
-    cs.forEach(c=>{const vals=ps.map(p=>rows.filter(r=>r.p===p&&r.c===c&&r.v<0&&isStat(r)).reduce((s,r)=>s-r.v,0));const t=vals.reduce((a,b)=>a+b,0);gc.push([nice(c),...vals,t,tot?t/tot:0])});
-    const wsC=sheet(gc,[24,...ps.map(()=>12),14,11],[...ps.map((_,i)=>i+1),ps.length+1],[ps.length+2]);
-    // Ingresos por categoría
-    const ci=catTot(rows,1);const ic=[['Categoría','Total','% del ingreso']];const ti=ci.reduce((s,x)=>s+x[1],0);ci.forEach(([c,v])=>ic.push([nice(c),v,ti?v/ti:0]));
-    const wsI=sheet(ic,[24,14,12],[1],[2]);
-    // Cuentas (saldo a la fecha final del periodo)
-    const lastP=ps[ps.length-1];const bal={};all.filter(r=>r.p<=lastP).forEach(r=>bal[r.b]=(bal[r.b]||0)+r.v);
-    const ac=[['Cuenta','Saldo al cierre de '+perLbl(lastP)]];Object.entries(bal).sort((a,b)=>b[1]-a[1]).forEach(([b,v])=>ac.push([nice(b),v]));ac.push(['Total',{f:`SUM(B2:B${ac.length})`}]);
-    const wsA=sheet(ac,[22,24],[1]);wsA['B'+ac.length].z=NF;
-    // Pagos
-    const pg=[['Lista','Concepto','Valor','Cuotas','Valor a pagar','Estado']];groups().forEach(g=>g.items.forEach(it=>pg.push([g.t,it.n,it.v,g.kind==='cuotas'?(it.q||1):'',itemVal(g,it),it.ok?'Pagado':'Pendiente'])));
-    const wsP=sheet(pg,[24,28,14,8,14,11],[2,4]);
-    X.utils.book_append_sheet(wb,wsR,'Resumen mensual');X.utils.book_append_sheet(wb,wsM,'Movimientos');X.utils.book_append_sheet(wb,wsC,'Gastos por categoría');X.utils.book_append_sheet(wb,wsI,'Ingresos por categoría');X.utils.book_append_sheet(wb,wsA,'Cuentas');if(pg.length>1)X.utils.book_append_sheet(wb,wsP,'Presupuesto');
-    const out=X.write(wb,{bookType:'xlsx',type:'array'});const name='Finanzas '+(xr==='a'?'historial':xr==='y'?st.per.slice(0,4):perLbl(st.per))+'.xlsx';
+  try{await loadXLSX();const lbl=xr==='a'?'Todo el historial':xr==='y'?'Año '+st.per.slice(0,4):perLbl(st.per);
+    const out=await buildXlsx(rows,lbl);const name='KABC Finanzas '+(xr==='a'?'historial':xr==='y'?st.per.slice(0,4):perLbl(st.per))+'.xlsx';
     await shareBlob(name,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));$('xsheet').hidden=true;toast('Excel listo')}
-  catch(e){$('xErr').textContent=window.XLSX?'No se pudo crear el archivo.':'Necesitas internet la primera vez que descargas un Excel. Inténtalo de nuevo con conexión.'}
+  catch(e){console.error(e);$('xErr').textContent=window.ExcelJS?'No se pudo crear el archivo.':'Necesitas internet la primera vez que descargas un Excel. Inténtalo de nuevo con conexión.'}
   $('xGo').disabled=false;$('xGo').textContent='Descargar'});
 
 // ---- respaldo ----
