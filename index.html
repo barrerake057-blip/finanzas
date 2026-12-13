@@ -169,7 +169,7 @@ header h1{font-size:17px;font-weight:600}
 <div class="addrow"><input class="in" id="nC" placeholder="Nueva categoría de ingreso"><button class="btn pri" id="aC">Agregar</button></div>
 <p class="mute" style="font-size:13px;margin:10px 0 0">Toca una cuenta o categoría para cambiarle el nombre o quitarla. Los movimientos que ya registraste no se borran.</p>
 <button class="btn" id="resetCats" style="margin-top:12px">Restaurar categorías sugeridas</button>
-<h2>Presupuesto mensual</h2>
+<h2>Límite de gasto mensual</h2>
 <p class="mute" style="font-size:15px;margin:0 0 8px">Cuánto quieres gastar como máximo cada mes. En Inicio verás cuánto llevas y cuánto te queda por día.</p>
 <div class="addrow"><input class="in" id="bud" inputmode="numeric" placeholder="Ej. 2.000.000"><button class="btn pri" id="budSave">Guardar</button></div>
 <h2>Exportar a Excel</h2>
@@ -289,7 +289,7 @@ th:first-child,td:first-child{text-align:left}
 .gadd{width:100%;height:42px;border-top:1px solid var(--line);color:var(--rose);font-weight:500;font-size:15px;text-align:left}
 </style>
 <section class="view" id="v-pagos" hidden>
-<h2 style="margin-top:6px">Proyección de pagos</h2>
+<h2 style="margin-top:6px">Presupuesto</h2>
 <div class="proj" id="pjTop"></div>
 <div id="pjGroups"></div>
 <p class="mute" style="font-size:13px;margin-top:14px">Toca el círculo para marcar como pagado, el nombre para editar y el título para plegar la lista. Crea tus propias listas con el botón de abajo.</p>
@@ -309,7 +309,7 @@ nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;st
 <button data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</button>
 <button id="add" aria-label="Agregar movimiento">+</button>
 <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análisis</button>
-<button data-v="pagos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pagos</button>
+<button data-v="pagos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Presupuesto</button>
 </nav>
 
 <style>
@@ -379,7 +379,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 <label class="f">¿Qué periodo?</label>
 <div class="seg" id="xRange"><button type="button" data-r="m" aria-pressed="true">Mes</button><button type="button" data-r="y" aria-pressed="false">Año</button><button type="button" data-r="a" aria-pressed="false">Todo</button></div>
 <p id="xInfo" class="mute" style="font-size:15px;margin:0 0 6px"></p>
-<p class="mute" style="font-size:13px;margin:0 0 14px">Incluye hojas de Movimientos, Resumen mensual, Gastos por categoría, Cuentas y Pagos.</p>
+<p class="mute" style="font-size:13px;margin:0 0 14px">Incluye hojas de Movimientos, Resumen mensual, Gastos por categoría, Cuentas y Presupuesto.</p>
 <div class="err" id="xErr"></div>
 <button type="button" class="btn pri" id="xGo" style="width:100%">Descargar</button>
 </div></div>
@@ -583,13 +583,13 @@ function pagos(){
   const gs=groups();const meses=[...new Set(gs.filter(g=>g.mes).map(g=>g.mes))];
   const cards=gs.filter(g=>g.kind==='card');const deuda=cards.reduce((s,g)=>s+gTot(g),0);
   $('pjTop').innerHTML=meses.map(m=>{const inc=gs.filter(g=>g.mes===m&&g.kind==='in').reduce((s,g)=>s+gTot(g),0);const out=gs.filter(g=>g.mes===m&&g.kind==='out');const o=out.reduce((s,g)=>s+gTot(g),0),pend=out.reduce((s,g)=>s+gPend(g),0);const lib=inc-o;
-    return `<div class="pm"><small>Proyección libre · ${esc(m)}</small><div class="big num ${lib>=0?'up':'dn'}">${money(lib)}</div>
+    return `<div class="pm"><small>Saldo libre proyectado · ${esc(m)}</small><div class="big num ${lib>=0?'up':'dn'}">${money(lib)}</div>
     <div class="rw"><span class="mute">Ingresos proyectados</span><span class="num">${money(inc)}</span></div>
     <div class="rw"><span class="mute">Total pagos</span><span class="num">${money(o)}</span></div>
     <div class="rw"><span class="mute">Pendiente por pagar</span><span class="num">${money(pend)}</span></div>
     ${o?`<div class="cov"><s style="width:0" data-w="${Math.min(100,inc/o*100).toFixed(1)}%"></s></div><small>${inc?'Los ingresos cubren el '+Math.round(inc/o*100)+'% de los pagos':'Sin ingresos proyectados'}</small>`:''}</div>`}).join('')
-   +(cards.length?`<div class="pm"><small>Deuda tarjeta Nu</small><div class="big num">${money(deuda)}</div>${cards.map(g=>`<div class="rw"><span class="mute">${esc(g.t)}</span><span class="num">${money(gTot(g))}</span></div>`).join('')}</div>`:'');
-  $('pjGroups').innerHTML=gs.map(g=>{const sub=g.kind==='cuotas'?'Valor por cuota':g.kind==='saldo'?'Saldo pendiente':g.mes?(g.kind==='in'?'Ingreso · ':'Pagos · ')+g.mes:'Consumos';
+   +(cards.length?`<div class="pm"><small>Deuda en tarjetas de crédito</small><div class="big num">${money(deuda)}</div>${cards.map(g=>`<div class="rw"><span class="mute">${esc(g.t)}</span><span class="num">${money(gTot(g))}</span></div>`).join('')}</div>`:'');
+  $('pjGroups').innerHTML=gs.map(g=>{const sub=g.kind==='cuotas'?'Valor por cuota':g.kind==='saldo'?'Saldo pendiente':g.mes?(g.kind==='in'?'Ingreso · ':'Gastos · ')+g.mes:'Consumos';
     const tt=g.items.reduce((s,x)=>s+itemVal(g,x),0),pd=g.items.filter(x=>x.ok).reduce((s,x)=>s+itemVal(g,x),0),nk=g.items.filter(x=>x.ok).length;
     return `<div class="grp${pclosed.has(g.k)?' closed':''}"><button class="gh" data-tg="${esc(g.k)}"><b>${esc(g.t)}<span class="chev">⌄</span></b><span class="num ${g.kind==='in'?'up':''}">${money(gTot(g))}</span></button><div class="gsub">${esc(sub)} · ${nk} de ${g.items.length} ${g.kind==='in'?'recibidos':'pagados'}${nk?' · '+short(pd):''}</div><div class="gprog"><s style="width:0" data-w="${tt?(pd/tt*100).toFixed(1):0}%"></s></div>`+
     g.items.map((it,i)=>{const neg=g.kind==='saldo'&&i>0;return `<button class="it${it.ok?' ok':''}${neg?' neg':''}" data-g="${esc(g.k)}" data-i="${i}"><span class="ck" data-ck="1" role="checkbox" aria-checked="${!!it.ok}" aria-label="Pagado">${it.ok?'✓':''}</span><span class="nm">${esc(it.n)}${g.kind==='cuotas'?`<span class="q">${money(it.v)} en ${it.q||1} cuotas</span>`:''}</span><span class="am num">${neg?'−':''}${money(itemVal(g,it))}</span></button>`}).join('')+
@@ -672,15 +672,15 @@ $('gear').addEventListener('click',()=>{st.view='cfg';render();scrollTo(0,0)});
 
 // ---- presupuesto ----
 function budgetCard(){const el=$('budget');const B=+(CFG.budget||0);const o=sums(all.filter(r=>r.p===st.per)).o;
-  if(!B){el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="mute" style="font-size:15px">Define un presupuesto mensual para controlar tus gastos.</span><button class="btn" id="budGo" style="flex:none">Definir</button></div>`;return}
+  if(!B){el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="mute" style="font-size:15px">Define un límite de gasto mensual para controlar tus gastos.</span><button class="btn" id="budGo" style="flex:none">Definir</button></div>`;return}
   const pct=o/B*100,left=B-o;const now=new Date();const isCur=st.per===today().slice(0,7);const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();const dl=dim-now.getDate()+1;
-  el.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:14px"><span class="mute">Presupuesto del mes</span><button id="budGo" class="mute" style="font-size:14px">${money(B)} ›</button></div>
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:14px"><span class="mute">Límite de gasto del mes</span><button id="budGo" class="mute" style="font-size:14px">${money(B)} ›</button></div>
   <div style="font-family:var(--t);font-size:24px;margin:2px 0" class="num ${left<0?'dn':''}">${left>=0?'Te quedan '+short(left):'Te pasaste '+short(-left)}</div>
   <div class="cov" style="background:var(--line)"><s style="width:0;background:${pct>100?'var(--rose)':pct>80?'#FFB199':'var(--ok)'}" data-w="${Math.min(100,pct).toFixed(1)}%"></s></div>
   <small class="mute">Gastado ${short(o)} (${Math.round(pct)}%)${isCur&&left>0?' · puedes gastar '+short(left/dl)+' por día':''}</small>`}
 document.addEventListener('click',e=>{if(e.target.closest('#budGo')){st.view='cfg';render();setTimeout(()=>{$('bud').scrollIntoView({block:'center'});$('bud').focus()},250)}});
 $('bud').addEventListener('input',e=>{const n=e.target.value.replace(/\D/g,'');e.target.value=n?fmt.format(+n):''});
-$('budSave').addEventListener('click',()=>{CFG.budget=+$('bud').value.replace(/\D/g,'')||0;saveCfg();toast(CFG.budget?'Presupuesto guardado':'Presupuesto quitado')});
+$('budSave').addEventListener('click',()=>{CFG.budget=+$('bud').value.replace(/\D/g,'')||0;saveCfg();toast(CFG.budget?'Límite guardado':'Límite quitado')});
 $('dToday').addEventListener('click',()=>{$('fDate').value=today()});
 $('dYest').addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()-1);$('fDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
 $('fDup').addEventListener('click',()=>{const r=F.edit;if(!r)return;closeForm();openForm();F.t=r.g?'T':r.t;F.b=r.b;$('fAmt').value=fmt.format(Math.abs(Math.round(r.v)));$('fMot').value=r.mo;fillCats();$('fCat').value=r.c;paintForm();$('fTitle').textContent='Duplicar movimiento'});
@@ -728,7 +728,7 @@ $('xGo').addEventListener('click',async()=>{const rows=xRows();if(!rows.length){
     // Pagos
     const pg=[['Lista','Concepto','Valor','Cuotas','Valor a pagar','Estado']];groups().forEach(g=>g.items.forEach(it=>pg.push([g.t,it.n,it.v,g.kind==='cuotas'?(it.q||1):'',itemVal(g,it),it.ok?'Pagado':'Pendiente'])));
     const wsP=sheet(pg,[24,28,14,8,14,11],[2,4]);
-    X.utils.book_append_sheet(wb,wsR,'Resumen mensual');X.utils.book_append_sheet(wb,wsM,'Movimientos');X.utils.book_append_sheet(wb,wsC,'Gastos por categoría');X.utils.book_append_sheet(wb,wsI,'Ingresos por categoría');X.utils.book_append_sheet(wb,wsA,'Cuentas');if(pg.length>1)X.utils.book_append_sheet(wb,wsP,'Pagos');
+    X.utils.book_append_sheet(wb,wsR,'Resumen mensual');X.utils.book_append_sheet(wb,wsM,'Movimientos');X.utils.book_append_sheet(wb,wsC,'Gastos por categoría');X.utils.book_append_sheet(wb,wsI,'Ingresos por categoría');X.utils.book_append_sheet(wb,wsA,'Cuentas');if(pg.length>1)X.utils.book_append_sheet(wb,wsP,'Presupuesto');
     const out=X.write(wb,{bookType:'xlsx',type:'array'});const name='Finanzas '+(xr==='a'?'historial':xr==='y'?st.per.slice(0,4):perLbl(st.per))+'.xlsx';
     await shareBlob(name,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));$('xsheet').hidden=true;toast('Excel listo')}
   catch(e){$('xErr').textContent=window.XLSX?'No se pudo crear el archivo.':'Necesitas internet la primera vez que descargas un Excel. Inténtalo de nuevo con conexión.'}
@@ -831,7 +831,7 @@ const P={
  lab:t=>`<div class="d-lab">${t}</div>`,
  inp:(t,ph=0)=>`<div class="d-in ${ph?'ph':''}">${t}</div>`,
  rows:r=>r.map(([a,b,c,pos])=>`<div class="d-row"><span class="d-ic">${a.slice(0,2).toUpperCase()}</span><span class="d-tx"><b>${a}</b><small>${b}</small></span><span class="d-am ${pos?'pos':''}">${c}</span></div>`).join(''),
- nav:(on=0)=>`<div class="d-nav">${['Inicio','Movim.','+','Análisis','Pagos'].map((x,i)=>x==='+'?'<span class="d-fab">+</span>':`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`,
+ nav:(on=0)=>`<div class="d-nav">${['Inicio','Movim.','+','Análisis','Presup.'].map((x,i)=>x==='+'?'<span class="d-fab">+</span>':`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`,
  sheet:h=>`<div class="d-dim"></div><div class="d-sheet"><i class="d-grab"></i>${h}</div>`,
  share:(hl,opts)=>`<div class="d-dim"></div><div class="d-share"><div class="d-apps"><span style="background:#25D366">W</span><span style="background:#2D7CF6">M</span><span style="background:#8E8E93">A</span></div>${opts.map((o,i)=>`<div class="d-opt ${i===hl?'hl':''}">${o}</div>`).join('')}</div>`,
  toast:t=>`<div class="d-toast">${t}</div>`,
@@ -858,15 +858,15 @@ const HELP=[
  {q:'Corregir o borrar un movimiento',t:'En Movimientos toca el movimiento. Puedes cambiar cualquier dato, duplicarlo para repetirlo o eliminarlo. Si te equivocas, toca Deshacer en el aviso que aparece abajo.',
   d:[[home(),'Ve a Movimientos','.d-nav span@1'],[listS(),'Toca el movimiento','.d-row@0'],[listS(P.sheet(P.title('Editar movimiento')+'<div class="d-amt">$ 85.000</div>'+'<div class="d-three">'+P.btn('Eliminar',0)+P.btn('Duplicar',0)+P.btn('Guardar',1,1)+'</div>')),'Cámbialo y Guarda, o Elimina / Duplica','.d-btn.hl'],[listS(P.toast('Movimiento eliminado <b style="color:#E2401C">Deshacer</b>')),'¿Error? Toca Deshacer','.d-toast b']]},
  {q:'Sacar mis datos a Excel',t:'En Movimientos toca Excel (o en Ajustes, Descargar Excel). Elige Mes, Año o Todo y toca Descargar. Luego guárdalo en Archivos o envíalo por WhatsApp o correo. Trae resumen mensual, movimientos, categorías, cuentas y pagos.',
-  d:[[listS(),'En Movimientos toca Excel','.d-search b'],[listS(P.sheet(P.title('Descargar Excel')+P.seg(['Mes','Año','Todo'],1)+'<p class="d-p">Resumen, Movimientos, Categorías, Cuentas y Pagos</p>'+P.btn('Descargar',1,1))),'Elige el periodo y toca Descargar','.d-btn.hl'],[listS(P.share(0,['Guardar en Archivos','Abrir en Excel','Copiar'])),'Guárdalo o compártelo','.d-opt.hl'],[`<div class="d-xl"><div class="d-xlh">Finanzas 2026.xlsx</div>${['Mes|Ingresos|Gastos','Enero|3,2 M|2,1 M','Febrero|3,2 M|1,8 M','Marzo|3,4 M|2,4 M','Total|9,8 M|6,3 M'].map((r,i)=>`<div class="d-xr ${i?'':'hd'}">${r.split('|').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}<div class="d-tabs"><span class="on">Resumen</span><span>Movimientos</span><span>Categorías</span></div></div>`,'Ábrelo en Excel o Numbers',null]]},
+  d:[[listS(),'En Movimientos toca Excel','.d-search b'],[listS(P.sheet(P.title('Descargar Excel')+P.seg(['Mes','Año','Todo'],1)+'<p class="d-p">Resumen, Movimientos, Categorías, Cuentas y Presupuesto</p>'+P.btn('Descargar',1,1))),'Elige el periodo y toca Descargar','.d-btn.hl'],[listS(P.share(0,['Guardar en Archivos','Abrir en Excel','Copiar'])),'Guárdalo o compártelo','.d-opt.hl'],[`<div class="d-xl"><div class="d-xlh">Finanzas 2026.xlsx</div>${['Mes|Ingresos|Gastos','Enero|3,2 M|2,1 M','Febrero|3,2 M|1,8 M','Marzo|3,4 M|2,4 M','Total|9,8 M|6,3 M'].map((r,i)=>`<div class="d-xr ${i?'':'hd'}">${r.split('|').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}<div class="d-tabs"><span class="on">Resumen</span><span>Movimientos</span><span>Categorías</span></div></div>`,'Ábrelo en Excel o Numbers',null]]},
  {q:'Guardar un respaldo',t:'Ve a Ajustes, toca Guardar respaldo y luego Crear respaldo. En el menú elige Guardar en Archivos → iCloud Drive (o envíatelo por WhatsApp o correo). Hazlo una vez al mes.',
   d:[[home(),'Toca el engranaje de Ajustes','.d-gear'],[cfgS('g'),'Toca Guardar respaldo','.d-btn.hl'],[cfgS()+P.sheet(P.title('Guardar respaldo')+'<p class="d-p">Archivo con todos tus datos</p>'+P.btn('Crear respaldo',1,1)),'Toca Crear respaldo','.d-btn.hl'],[cfgS()+P.share(0,['Guardar en Archivos','Copiar','Imprimir']),'Elige Guardar en Archivos','.d-opt.hl'],[`<div class="d-files"><div class="d-h" style="color:#111">iCloud Drive</div><div class="d-file hl"><span>{ }</span>finanzas-respaldo-2026-12-13</div></div>`+P.btn('Guardar',1,1),'Guárdalo en iCloud Drive','.d-btn.hl']]},
  {q:'Recuperar mis datos (celular nuevo o datos borrados)',t:'1. Si el archivo está en WhatsApp o correo, ábrelo y toca Compartir → Guardar en Archivos. 2. En la app ve a Ajustes → Restaurar respaldo → Elegir archivo. 3. Elige el finanzas-respaldo más reciente. Tus datos vuelven a aparecer.',
   d:[[P.wa(),'¿Lo tienes en WhatsApp? Ábrelo','.d-bub'],[P.wa()+P.share(0,['Guardar en Archivos','Copiar']),'Compartir → Guardar en Archivos','.d-opt.hl'],[cfgS('r'),'En la app: Ajustes → Restaurar respaldo','.d-btn.hl'],[cfgS()+P.sheet(P.title('Restaurar respaldo')+'<p class="d-p">Busca finanzas-respaldo</p>'+P.btn('Elegir archivo',1,1)),'Toca Elegir archivo','.d-btn.hl'],[P.files(0),'Elige el respaldo más reciente','.d-file.hl'],[home(P.toast('Respaldo restaurado ✓')),'¡Tus datos volvieron!',null]]},
  {q:'Instalar la app en el iPhone',t:'Abre el enlace en Safari, toca el botón Compartir (cuadro con flecha), elige Agregar a pantalla de inicio y toca Agregar. La app queda con su ícono y funciona sin internet.',
   d:[[P.safari(home().replace(P.nav(0),'')),'Abre el enlace en Safari y toca Compartir','.d-shr'],[P.safari(home().replace(P.nav(0),''),0)+P.share(1,['Copiar','Agregar a pantalla de inicio','Agregar a favoritos']),'Agregar a pantalla de inicio','.d-opt.hl'],[`<div class="d-addh"><div class="d-h" style="color:#111">Agregar a inicio</div><div class="d-addr"><span class="d-app d-kapp">K<small>ABC</small></span><b>KABC</b></div><div class="d-addb">Agregar</div></div>`,'Toca Agregar','.d-addb'],[P.home(1),'¡Listo! Ábrela desde el ícono','.d-pop .d-app']]},
- {q:'Definir un presupuesto mensual',t:'En Inicio toca Definir (o ve a Ajustes → Presupuesto mensual), escribe cuánto quieres gastar como máximo al mes y guarda. Verás cuánto te queda y cuánto puedes gastar por día.',
-  d:[[home('<div class="d-card hlc"><small>Define un presupuesto</small><b class="d-def">Definir</b></div>'),'En Inicio toca Definir','.d-def'],[cfgS().replace('Mis cuentas','Presupuesto mensual').replace('Efectivo<br>Bancolombia<br>Nequi','$ 2.000.000'),'Escribe tu tope mensual y Guarda','.d-card'],[home('<div class="d-card"><small>Presupuesto del mes</small><b>Te quedan $1,2 M</b><u class="d-bar"><s style="width:41%"></s></u><small>Puedes gastar $70 mil por día</small></div>'),'Controla cuánto te queda',null]]}
+ {q:'Definir un límite de gasto mensual',t:'En Inicio toca Definir (o ve a Ajustes → Límite de gasto mensual), escribe cuánto quieres gastar como máximo al mes y guarda. Verás cuánto te queda y cuánto puedes gastar por día.',
+  d:[[home('<div class="d-card hlc"><small>Define un límite de gasto</small><b class="d-def">Definir</b></div>'),'En Inicio toca Definir','.d-def'],[cfgS().replace('Mis cuentas','Límite de gasto mensual').replace('Efectivo<br>Bancolombia<br>Nequi','$ 2.000.000'),'Escribe tu tope mensual y Guarda','.d-card'],[home('<div class="d-card"><small>Límite de gasto del mes</small><b>Te quedan $1,2 M</b><u class="d-bar"><s style="width:41%"></s></u><small>Puedes gastar $70 mil por día</small></div>'),'Controla cuánto te queda',null]]}
 ];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const box=document.querySelector('.help');
