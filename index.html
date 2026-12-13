@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mis finanzas</title>
+<title>KABC · El ABC de tus finanzas</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Finanzas">
+<meta name="apple-mobile-web-app-title" content="KABC">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#1a0f1f">
+<meta name="theme-color" content="#14142B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--card:#26182c;--line:#3a2942;--ink:#fff;--mute:#b4a5bf;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#9fe0c0;--t:'Inter Tight',system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#14142B;--card:#1F1F3D;--line:#2F2F55;--ink:#fff;--mute:#B7B7D1;--rose:#FF5C39;--dusk:#CFE8FF;--ok:#CFE8FF;--t:'Inter Tight',system-ui,sans-serif;--h:'Unbounded','Inter Tight',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
@@ -29,10 +29,11 @@ button{cursor:pointer;border:0;background:none}
 button:active{transform:scale(.97)}
 .slide{animation:sl .22s ease-out}@keyframes sl{from{opacity:.3;transform:translateX(var(--dx,0))}}
 .lst label[for=pV],.lst #pV,.lst label:has(#pOk){display:none}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#1a0f1f;border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;font-size:15px;font-weight:500;transition:.25s;z-index:20;width:max-content;max-width:92vw;box-shadow:0 8px 30px #0006}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#14142B;border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;font-size:15px;font-weight:500;transition:.25s;z-index:20;width:max-content;max-width:92vw;box-shadow:0 8px 30px #0006}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#toast button{color:#c2185b;font-weight:700;min-height:36px;padding:0 8px}
-h1,h2{font-family:var(--t);font-weight:500;margin:0}
+#toast button{color:#E2401C;font-weight:700;min-height:36px;padding:0 8px}
+h1,h2{font-family:var(--h);font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:18px!important}
 h2{font-size:20px;margin:28px 0 12px}
 main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 110px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -43,6 +44,9 @@ main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px)
 <style>
 header{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 header h1{font-size:17px;font-weight:600}
+.logo{display:flex;align-items:center;gap:5px;font-family:var(--h);font-weight:800;font-size:22px!important;letter-spacing:-.02em;line-height:1}
+.lk{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--rose);color:#14142B;font-size:18px}
+.tagline{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:5px 0 2px}
 #sync{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 #sync i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
 #sync.on i{background:var(--ok)}
@@ -50,7 +54,7 @@ header h1{font-size:17px;font-weight:600}
 .per button{width:40px;height:40px;border-radius:50%;font-size:20px}
 .per b{font-weight:500;font-size:15px;min-width:118px;text-align:center}
 </style>
-<header><div><h1>Finanzas</h1><div id="sync"><i></i><span>Conectando…</span></div></div>
+<header><div><h1 class="logo" aria-label="KABC"><span class="lk">K</span>ABC</h1><div class="tagline">El ABC de tus finanzas</div><div id="sync"><i></i><span>Conectando…</span></div></div>
 <button id="gear" aria-label="Ajustes" style="width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <div class="per"><button id="pPrev" aria-label="Mes anterior">‹</button><b id="pLbl"></b><button id="pNext" aria-label="Mes siguiente">›</button></div></header>
 
@@ -90,14 +94,14 @@ header h1{font-size:17px;font-weight:600}
 </style>
 <section class="view" id="v-home">
 <div id="welcome" hidden style="background:var(--card);border-radius:18px;padding:18px;margin:10px 0 4px">
-<h2 style="margin:0 0 6px">Empieza en tres pasos</h2>
+<h2 style="margin:0 0 6px">Bienvenido a KABC</h2><p style="margin:0 0 10px;font-size:15px">Empieza en tres pasos:</p>
 <p class="mute" style="margin:0 0 8px;font-size:15px">1. Toca las cuentas que usas (puedes crear otras en Ajustes).</p>
 <div class="chips" id="wBanks" style="flex-wrap:wrap"></div>
 <p class="mute" style="margin:8px 0 12px;font-size:15px">2. Registra cuánto tienes hoy en cada una como <b style="color:var(--ink)">Saldo inicial</b>. 3. Anota tus gastos e ingresos con el botón +. Tus datos se guardan solo en tu celular.</p>
 <div class="tools" style="margin:0"><button class="btn pri" id="wStart">Registrar saldo inicial</button></div></div>
 <div class="hero"><small>Disponible total</small><div class="big num" id="hTot"></div>
 <div class="banks" id="hBanks"></div></div>
-<div id="bkWarn" hidden style="display:flex;gap:12px;align-items:center;justify-content:space-between;background:#ff8fa322;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px"><span>Hace tiempo no guardas un respaldo de tus datos.</span><button class="btn pri" id="bkNow" style="height:38px;padding:0 14px;flex:none">Guardar</button></div>
+<div id="bkWarn" hidden style="display:flex;gap:12px;align-items:center;justify-content:space-between;background:#FF5C3922;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px"><span>Hace tiempo no guardas un respaldo de tus datos.</span><button class="btn pri" id="bkNow" style="height:38px;padding:0 14px;flex:none">Guardar</button></div>
 <div id="budget" style="background:var(--card);border-radius:16px;padding:14px;margin-top:14px"></div>
 <div class="kpis">
 <div class="kpi"><span>Ingresos del mes</span><b class="num" id="kIn"></b><em id="kInD"></em></div>
@@ -128,11 +132,11 @@ header h1{font-size:17px;font-weight:600}
 .mv .tx b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv .tx span{font-size:13px;color:var(--mute)}
 .mv .am{font-weight:600;font-size:15px;text-align:right}
-.mv.c .am{color:var(--ok)}
+.mv.c .am{color:var(--dusk)}
 .mv .tx .tag{font-size:11px;background:var(--rose);color:var(--bg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .btn{height:44px;padding:0 18px;border-radius:12px;background:var(--card);font-weight:500;font-size:15px}
-.btn.pri{background:var(--rose);color:#1a0f1f;font-weight:600}
+.btn.pri{background:var(--rose);color:#14142B;font-weight:600}
 .btn.del{color:var(--rose)}
 #more{width:100%;margin-top:12px}
 </style>
@@ -187,6 +191,11 @@ header h1{font-size:17px;font-weight:600}
 <details><summary>Corregir o borrar un movimiento</summary><p>En Movimientos, toca el movimiento. Puedes cambiarlo, duplicarlo o eliminarlo. Si te equivocas, toca Deshacer en el aviso.</p></details>
 <details><summary>Sacar mis datos a Excel</summary><p>Toca Excel en Movimientos o Descargar Excel aquí. Elige el periodo y compártelo a Archivos, WhatsApp o correo.</p></details>
 <details><summary>No perder mis datos</summary><p>Los datos viven solo en este celular. Guarda un respaldo cada mes y, si cambias de teléfono, usa Restaurar respaldo.</p></details>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:34px 0 6px;text-align:center">
+<svg width="150" height="150" viewBox="0 0 200 200" role="img" aria-label="Sello KABC"><defs><path id="ringa" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#FF5C39"/><text font-family="Unbounded, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.6" fill="#14142B"><textPath href="#ringa">EL ABC DE TUS FINANZAS ★ KEVIN BARRERA ★</textPath></text><circle cx="100" cy="100" r="56" fill="#FFFFFF"/><rect x="72" y="62" width="56" height="48" rx="12" fill="#FF5C39"/><text x="100" y="100" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="36" font-weight="800" fill="#14142B">K</text><text x="100" y="134" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="#14142B">ABC</text></svg>
+<div style="font-family:var(--h);font-weight:800;font-size:18px">El ABC de tus finanzas</div>
+<div class="mute" style="font-size:14px">Kevin Barrera · Asesor financiero personal<br>@kabc.finanzas</div>
 </div>
 </section>
 
@@ -246,11 +255,11 @@ th:first-child,td:first-child{text-align:left}
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:#1a0f1fee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);display:flex;justify-content:space-around;align-items:center;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:#14142Bee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);display:flex;justify-content:space-around;align-items:center;z-index:5}
 nav button{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mute);min-width:64px;min-height:48px;padding-top:4px}
 nav button[aria-current=page]{color:var(--ink)}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#add{width:56px;height:56px;border-radius:50%;background:var(--rose);color:#1a0f1f;font-size:30px;line-height:1;margin-top:-26px;box-shadow:0 6px 20px #ff8fa355;display:grid;place-items:center;font-weight:300}
+#add{width:56px;height:56px;border-radius:50%;background:var(--rose);color:#14142B;font-size:30px;line-height:1;margin-top:-26px;box-shadow:0 6px 20px #FF5C3955;display:grid;place-items:center;font-weight:300}
 </style>
 <nav>
 <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
@@ -263,7 +272,7 @@ nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;st
 <style>
 .sheet{position:fixed;inset:0;z-index:10;background:#0008;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.panel{background:#21142a;width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:94vh;overflow-y:auto;animation:up .22s ease-out}
+.panel{background:#1A1A36;width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:94vh;overflow-y:auto;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .phead{display:flex;justify-content:space-between;align-items:center}
@@ -302,7 +311,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 <label class="f" for="pN" id="lN">Concepto</label><input class="in" id="pN">
 <label class="f" for="pV">Valor</label><input class="in" id="pV" inputmode="numeric">
 <div id="wQ"><label class="f" for="pQ">Número de cuotas</label><input class="in" id="pQ" inputmode="numeric"></div>
-<label class="f" style="display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);min-height:44px"><input type="checkbox" id="pOk" style="width:22px;height:22px;accent-color:#9fe0c0"> Ya está pagado</label>
+<label class="f" style="display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);min-height:44px"><input type="checkbox" id="pOk" style="width:22px;height:22px;accent-color:#CFE8FF"> Ya está pagado</label>
 <div class="err" id="pErr"></div>
 <div class="acts"><button type="button" class="btn del" id="pDel">Eliminar</button><button type="submit" class="btn pri" id="pSave">Guardar</button></div>
 </form>
@@ -430,7 +439,7 @@ function list(){
     if(r.f!==day){day=r.f;const dt=new Date(day+'T12:00');const tot=fullRows.filter(x=>x.f===day&&isStat(x)).reduce((s,x)=>s+x.v,0);
       html+=`<div class="day"><span>${dt.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:q?'numeric':undefined})}</span><span class="num">${money(tot)}</span></div>`}
     const c=r.v>0;
-    html+=`<button class="mv${c?' c':''}" data-id="${esc(r.id)}"><span class="ic">${esc((r.c||'?').slice(0,2))}</span><span class="tx"><b>${esc(r.mo||r.c)}${r.x?'':'<span class="tag">App</span>'}</b><span>${esc(nice(r.c))} · ${esc(nice(r.b))}</span></span><span class="am num">${c?'+':''}${money(r.v)}</span></button>`;
+    html+=`<button class="mv${c?' c':''}" data-id="${esc(r.id)}"><span class="ic">${esc((r.c||'?').slice(0,2))}</span><span class="tx"><b>${esc(r.mo||r.c)}</b><span>${esc(nice(r.c))} · ${esc(nice(r.b))}</span></span><span class="am num">${c?'+':''}${money(r.v)}</span></button>`;
   }
   $('list').innerHTML=html||(all.length?'<div class="empty">No hay movimientos con estos filtros. Prueba otro mes o toca Todos.</div>':'<div class="empty" style="text-align:center;padding:40px 10px"><b style="font-size:17px;color:var(--ink)">Aún no tienes movimientos</b><br>Toca el botón + de abajo para registrar tu primer gasto o ingreso.</div>');
   $('more').hidden=n<=st.lim;
@@ -618,7 +627,7 @@ function budgetCard(){const el=$('budget');const B=+(CFG.budget||0);const o=sums
   const pct=o/B*100,left=B-o;const now=new Date();const isCur=st.per===today().slice(0,7);const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();const dl=dim-now.getDate()+1;
   el.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:14px"><span class="mute">Presupuesto del mes</span><button id="budGo" class="mute" style="font-size:14px">${money(B)} ›</button></div>
   <div style="font-family:var(--t);font-size:24px;margin:2px 0" class="num ${left<0?'dn':''}">${left>=0?'Te quedan '+short(left):'Te pasaste '+short(-left)}</div>
-  <div class="cov" style="background:var(--line)"><s style="width:0;background:${pct>100?'var(--rose)':pct>80?'#ffc58f':'var(--ok)'}" data-w="${Math.min(100,pct).toFixed(1)}%"></s></div>
+  <div class="cov" style="background:var(--line)"><s style="width:0;background:${pct>100?'var(--rose)':pct>80?'#FFB199':'var(--ok)'}" data-w="${Math.min(100,pct).toFixed(1)}%"></s></div>
   <small class="mute">Gastado ${short(o)} (${Math.round(pct)}%)${isCur&&left>0?' · puedes gastar '+short(left/dl)+' por día':''}</small>`}
 document.addEventListener('click',e=>{if(e.target.closest('#budGo')){st.view='cfg';render();setTimeout(()=>{$('bud').scrollIntoView({block:'center'});$('bud').focus()},250)}});
 $('bud').addEventListener('input',e=>{const n=e.target.value.replace(/\D/g,'');e.target.value=n?fmt.format(+n):''});

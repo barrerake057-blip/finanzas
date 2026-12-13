@@ -1,4 +1,4 @@
-MIS FINANZAS - App instalable para iPhone y Android
+KABC · El ABC de tus finanzas - App instalable para iPhone y Android
 
 CÓMO PUBLICARLA GRATIS (GitHub Pages)
 1. Crea una cuenta en github.com (gratis).
